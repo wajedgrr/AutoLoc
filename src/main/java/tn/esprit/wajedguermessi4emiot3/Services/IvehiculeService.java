@@ -1,0 +1,23 @@
+package tn.esprit.wajedguermessi4emiot3.Services;
+
+import tn.esprit.wajedguermessi4emiot3.Domain.Vehicule;
+import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeDto;
+
+import java.util.List;
+
+public interface IvehiculeService {
+    Vehicule createVehicule(Vehicule vehicule);
+    Vehicule getVehiculeById(Long id);
+    Vehicule updateVehicule(Vehicule vehicule);
+    void deleteVehicule(Long id);
+    List<Vehicule> getAllVehicules();
+    Vehicule affectationvehiculeagence(Long id, Long id2);
+    Vehicule affectationvehiculequipement(Long id, Long id2);
+    Vehicule desaffectationvehiculeagence(Long id, Long id2);
+    Vehicule desaffectationvehiculequipement(Long id, Long id2);
+    Vehicule addvehicule_assigntoagence(Vehicule vehicule,Long id);
+    Vehicule addvehicule_equipement_assigntoagence(Vehicule vehicule,Long id);
+    //VehiculeDto toDTO(Vehicule vehicule);
+    VehiculeDto getVehiculeDtoById(Long id);
+
+}

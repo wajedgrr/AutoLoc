@@ -1,5 +1,6 @@
 package tn.esprit.wajedguermessi4emiot3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -24,9 +25,11 @@ public class Contrat {
     BigDecimal montantTotal;
     boolean valide;
 
+    @JsonIgnoreProperties("contrat")
     @OneToOne(mappedBy = "contrat")
     Reservation reservation;
 
+    @JsonIgnoreProperties("contrat")
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL,fetch = FetchType.EAGER)
     List<Paiement> paiements = new ArrayList<>();
 }

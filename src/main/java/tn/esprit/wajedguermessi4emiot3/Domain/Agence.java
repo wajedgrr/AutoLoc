@@ -1,5 +1,6 @@
 package tn.esprit.wajedguermessi4emiot3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -23,6 +24,7 @@ public class Agence {
     String adresse;
     String telephone;
 
+    @JsonIgnoreProperties("agence")
     @OneToMany(mappedBy = "agence")
     List<Employe> employes = new ArrayList<>();
 

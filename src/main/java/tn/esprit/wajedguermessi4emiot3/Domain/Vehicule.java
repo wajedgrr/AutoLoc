@@ -1,5 +1,7 @@
 package tn.esprit.wajedguermessi4emiot3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -30,13 +32,16 @@ public class Vehicule {
     @Enumerated(EnumType.STRING)
     StatutVehicule statut;
 
+    @JsonIgnore
     @ManyToOne
     Agence agence;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule")
     List<Maintenance> maintenances = new ArrayList<>();
 
-    @ManyToMany
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(
             name = "vehicule_equipement",
             joinColumns = @JoinColumn(name = "vehicule_id"),
@@ -44,6 +49,7 @@ public class Vehicule {
     )
     List<Equipement> equipements = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule")
     List<Reservation> reservations = new ArrayList<>();
 }
