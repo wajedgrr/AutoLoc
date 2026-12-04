@@ -1,8 +1,11 @@
 package tn.esprit.wajedguermessi4emiot3.Services;
 
+import tn.esprit.wajedguermessi4emiot3.Domain.CategorieVehicule;
 import tn.esprit.wajedguermessi4emiot3.Domain.Vehicule;
 import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeDto;
+import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeRequestDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IvehiculeService {
@@ -19,5 +22,8 @@ public interface IvehiculeService {
     Vehicule addvehicule_equipement_assigntoagence(Vehicule vehicule,Long id);
     //VehiculeDto toDTO(Vehicule vehicule);
     VehiculeDto getVehiculeDtoById(Long id);
-
+    Vehicule createRequestDtoVehicule(VehiculeRequestDto vehiculeRequestDto);
+    List<Vehicule> getVehiculeByCategorie(CategorieVehicule categorie);
+    List<Vehicule> getByCategorieAndTarifJournalier(CategorieVehicule categorie, BigDecimal  min,BigDecimal  max);
+    List<Vehicule> getByCategorieAndAgence_Nom(CategorieVehicule categorie, String nomAgence);
 }

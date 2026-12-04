@@ -3,16 +3,16 @@ package tn.esprit.wajedguermessi4emiot3.Services.Impls;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tn.esprit.wajedguermessi4emiot3.Domain.Agence;
-import tn.esprit.wajedguermessi4emiot3.Domain.Equipement;
-import tn.esprit.wajedguermessi4emiot3.Domain.Vehicule;
+import tn.esprit.wajedguermessi4emiot3.Domain.*;
 import tn.esprit.wajedguermessi4emiot3.Repositories.IagenceRepository;
 import tn.esprit.wajedguermessi4emiot3.Repositories.IequipementRepository;
 import tn.esprit.wajedguermessi4emiot3.Repositories.IvehiculeRepository;
 import tn.esprit.wajedguermessi4emiot3.Services.IvehiculeService;
 import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeDto;
 import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeMapper;
+import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeRequestDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @AllArgsConstructor
@@ -130,6 +130,7 @@ public class VehiculeService implements IvehiculeService {
     /*@Override
     public VehiculeDto toDTO(Vehicule vehicule) {
         VehiculeDto vehiculeDto = new VehiculeDto();
+        vehiculeDto.setId(vehicule.getIdVehicule());
         vehiculeDto.setImmatriculation(vehicule.getImmatriculation());
         vehiculeDto.setMarque(vehicule.getMarque());
         vehiculeDto.setModele(vehicule.getModele());
@@ -145,6 +146,27 @@ public class VehiculeService implements IvehiculeService {
         return vehiculeMapper.toDto(vehicule);      // ← lowercase: the injected object
     }
 
+    @Override
+    public Vehicule createRequestDtoVehicule(VehiculeRequestDto vehiculeRequestDto) {
+        Vehicule vehicule = vehiculeMapper.toEntity(vehiculeRequestDto);
+        vehicule.setStatut(StatutVehicule.DISPONIBLE);
+        return vehiculeRepository.save(vehicule);
+    }
 
+    @Override
+    public List<Vehicule> getVehiculeByCategorie(CategorieVehicule categorie)
+    {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
 
+    @Override
+    public List<Vehicule> getByCategorieAndTarifJournalier(CategorieVehicule categorie, BigDecimal  min,BigDecimal max)
+    {
+        return vehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie,min,max);
+    }
+
+    @Override
+    public List<Vehicule> getByCategorieAndAgence_Nom(CategorieVehicule categorie, String nomAgence) {
+        return vehiculeRepository.findByCategorieAndAgence_Nom(categorie,nomAgence);
+    }
 }

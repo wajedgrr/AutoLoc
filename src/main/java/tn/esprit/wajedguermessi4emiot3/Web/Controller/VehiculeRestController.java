@@ -2,12 +2,16 @@ package tn.esprit.wajedguermessi4emiot3.Web.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.wajedguermessi4emiot3.Domain.CategorieVehicule;
 import tn.esprit.wajedguermessi4emiot3.Domain.Vehicule;
 import tn.esprit.wajedguermessi4emiot3.Services.IvehiculeService;
 import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeDto;
+import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeRequestDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "vehicule", description = "Gestion vehicule")
@@ -92,4 +96,31 @@ public class VehiculeRestController {
         return vehiculeService.getVehiculeDtoById(id);
     }
 
+    @PostMapping("/dto")
+    public Vehicule createRequestDtoVehicule(@Valid @RequestBody VehiculeRequestDto vehiculeRequestDto)
+    {
+        return vehiculeService.createRequestDtoVehicule(vehiculeRequestDto);
+    }
+
+    @Operation(summary = "afficher la des vehicules selon categorie")
+    @GetMapping("/categorie/{categorie}")
+    public List<Vehicule> getVehiculeByCategie(@PathVariable CategorieVehicule categorie)
+    {
+        return vehiculeService.getVehiculeByCategorie(categorie);
+    }
+
+    @Operation(summary = "afficher la liste des vehicules selon categorie et tarif")
+    @GetMapping("/categorie_Tarif/{categorie}")
+    public List<Vehicule> getByCategorieAndTarifJournalierBetween(
+            @PathVariable CategorieVehicule categorie,
+            @RequestParam(required = false) BigDecimal min,
+            @RequestParam(required = false) BigDecimal max) {
+        return vehiculeService.getByCategorieAndTarifJournalier(categorie, min, max);
+    }
+
+    @GetMapping("/categorie_Agence_Nom/{categorie}")
+    public List<Vehicule> getByCategorie_Agence_Nom(@PathVariable CategorieVehicule categorie,@RequestParam String nomAgence)
+    {
+        return vehiculeService.getByCategorieAndAgence_Nom(categorie,nomAgence);
+    }
 }

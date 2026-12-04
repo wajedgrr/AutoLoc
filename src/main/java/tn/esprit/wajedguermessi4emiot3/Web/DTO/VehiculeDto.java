@@ -10,11 +10,11 @@ import java.math.BigDecimal;
 @Setter
 public class VehiculeDto
 {
+    Long id;
     String immatriculation;
     String marque;
     String modele;
     CategorieVehicule categorie;
     BigDecimal tarifJournalier;
     String nom;
-
 }
