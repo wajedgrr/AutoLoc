@@ -1,6 +1,8 @@
 package tn.esprit.wajedguermessi4emiot3.Services.Impls;
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.wajedguermessi4emiot3.Domain.*;
@@ -15,6 +17,7 @@ import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeRequestDto;
 import java.math.BigDecimal;
 import java.util.List;
 
+@Slf4j
 @AllArgsConstructor
 @Service
 public class VehiculeService implements IvehiculeService {
@@ -166,7 +169,19 @@ public class VehiculeService implements IvehiculeService {
     }
 
     @Override
-    public List<Vehicule> getByCategorieAndAgence_Nom(CategorieVehicule categorie, String nomAgence) {
-        return vehiculeRepository.findByCategorieAndAgence_Nom(categorie,nomAgence);
+    public List<Vehicule> findByCategorieAndAgence_NomIgnoreCase(CategorieVehicule categorie, String nomAgence) {
+        return vehiculeRepository.findByCategorieAndAgence_NomIgnoreCase(categorie,nomAgence);
+    }
+
+    @Override
+    public List<Vehicule> rehercheParCategorieEtNomAgence(CategorieVehicule cat, String nomAgence) {
+        return vehiculeRepository.rehercheParCategorieEtNomAgence(cat,nomAgence);
+    }
+
+    @Scheduled(cron = "*/15 * * * * MON")
+    @Override
+    public void alert()
+    {
+        log.info("Alert");
     }
 }

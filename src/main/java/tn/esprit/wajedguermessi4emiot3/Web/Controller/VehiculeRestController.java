@@ -119,8 +119,14 @@ public class VehiculeRestController {
     }
 
     @GetMapping("/categorie_Agence_Nom/{categorie}")
-    public List<Vehicule> getByCategorie_Agence_Nom(@PathVariable CategorieVehicule categorie,@RequestParam String nomAgence)
+    public List<Vehicule> findByCategorieAndAgence_NomIgnoreCase(@PathVariable CategorieVehicule categorie,@RequestParam String nomAgence)
     {
-        return vehiculeService.getByCategorieAndAgence_Nom(categorie,nomAgence);
+        return vehiculeService.findByCategorieAndAgence_NomIgnoreCase(categorie,nomAgence);
+    }
+
+    @GetMapping("/recherche_categorie_Agence_Nom/{cat}")
+    public List<Vehicule> rehercheParCategorieEtNomAgence(@PathVariable CategorieVehicule cat,@RequestParam String nomAgence)
+    {
+        return vehiculeService.rehercheParCategorieEtNomAgence(cat,nomAgence);
     }
 }

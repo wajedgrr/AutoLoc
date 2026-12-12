@@ -1,5 +1,6 @@
 package tn.esprit.wajedguermessi4emiot3.Services;
 
+import org.springframework.scheduling.annotation.Scheduled;
 import tn.esprit.wajedguermessi4emiot3.Domain.CategorieVehicule;
 import tn.esprit.wajedguermessi4emiot3.Domain.Vehicule;
 import tn.esprit.wajedguermessi4emiot3.Web.DTO.VehiculeDto;
@@ -25,5 +26,7 @@ public interface IvehiculeService {
     Vehicule createRequestDtoVehicule(VehiculeRequestDto vehiculeRequestDto);
     List<Vehicule> getVehiculeByCategorie(CategorieVehicule categorie);
     List<Vehicule> getByCategorieAndTarifJournalier(CategorieVehicule categorie, BigDecimal  min,BigDecimal  max);
-    List<Vehicule> getByCategorieAndAgence_Nom(CategorieVehicule categorie, String nomAgence);
+    List<Vehicule> findByCategorieAndAgence_NomIgnoreCase(CategorieVehicule categorie, String nomAgence);
+    List<Vehicule> rehercheParCategorieEtNomAgence(CategorieVehicule cat, String nomAgence);
+    void alert();
 }

@@ -21,6 +21,8 @@ public class ClientService implements IclientService
 
     @Override
     public Client getClientById(Long id) {
+        // TEST TP03 : à supprimer après le test
+        if (true) throw new RuntimeException("Test exception");
         return clientRepository.findById(id).orElse(null);
     }
 
